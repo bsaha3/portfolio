@@ -1,29 +1,79 @@
 export const personalInfo = {
   name: "Biswajit Saha",
-  title: "Senior Full Stack Engineer",
-  subtitle: "AI & Platform Architecture",
+  title: "Senior Software Engineer",
+  subtitle: "Digital Twin & Enterprise Platform Engineering",
+  currentRole: "Senior Software Digital Twin Engineer",
+  currentCompany: "General Motors",
+  yearsExperience: "9+",
   location: "Austin, TX",
   email: "saha.biswajit.1992@gmail.com",
   phone: "512-287-0579",
   linkedin: "https://linkedin.com/in/biswajit-saha-ut/",
-  github: "https://github.com/biswajit-saha",
+  github: "https://github.com/biswajit-saha-ut",
   resumeUrl: "/resume.pdf",
   profileImage: "/profile.png",
+  siteUrl: "https://biswajitsaha.dev",
   typewriterPhrases: [
+    "Digital Twin Engineer",
     "Full Stack Engineer",
-    "AI Platform Architect",
-    "Cloud-Native Builder",
-    "Systems Thinker",
+    "Angular & React Expert",
+    "Cloud-Native Architect",
+    "Enterprise Platform Builder",
   ],
   summary:
-    "I build the platforms that make AI accessible. With 8+ years of experience spanning enterprise web platforms and cutting-edge AI systems, I specialize in turning complex ideas into scalable, production-grade products — from intuitive React interfaces to robust Python backends, Kubernetes deployments, and RAG-powered intelligent agents.",
+    "Senior Software Engineer with 9+ years architecting enterprise-scale platforms — from cloud-native web applications and AI agent systems to digital twin engineering. I turn complex, multi-team initiatives into self-service products that ship faster, scale to thousands of users, and hold 99.9% uptime.",
 };
 
 export const metrics = [
-  { value: 8, suffix: "+", label: "Years Experience" },
-  { value: 3, suffix: "", label: "Companies" },
+  { value: 9, suffix: "+", label: "Years Experience" },
+  { value: 4, suffix: "", label: "Enterprise Employers" },
   { value: 10, suffix: "K+", label: "Monthly Users Served" },
   { value: 99.9, suffix: "%", label: "Uptime Achieved" },
+];
+
+export interface ExecutivePillar {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export const executivePillars: ExecutivePillar[] = [
+  {
+    icon: "layers",
+    title: "Full-Stack Delivery",
+    description:
+      "End-to-end ownership across Angular/React frontends, Python & Node.js services, and PostgreSQL/Neo4j data layers.",
+  },
+  {
+    icon: "cloud",
+    title: "Cloud-Native Architecture",
+    description:
+      "Kubernetes-based platforms with autoscaling, rolling deployments, and full Prometheus/Grafana observability.",
+  },
+  {
+    icon: "boxes",
+    title: "Digital Twin Engineering",
+    description:
+      "Building large-scale digital twin and simulation platforms that model enterprise systems in real time.",
+  },
+  {
+    icon: "brain",
+    title: "AI Platform Engineering",
+    description:
+      "RAG pipelines, multi-agent orchestration, and self-service agent management deployed to production.",
+  },
+  {
+    icon: "shield",
+    title: "Enterprise Security",
+    description:
+      "SSO, OAuth/OIDC, RBAC, and Active Directory integration across regulated enterprise environments.",
+  },
+  {
+    icon: "users",
+    title: "Technical Leadership",
+    description:
+      "Driving architecture decisions, mentoring engineers, and aligning cross-functional teams around outcomes.",
+  },
 ];
 
 export interface ExperienceItem {
@@ -32,6 +82,8 @@ export interface ExperienceItem {
   role: string;
   period: string;
   type: "full-time" | "intern";
+  current?: boolean;
+  startDate?: string;
   projects: {
     name: string;
     status?: string;
@@ -44,45 +96,77 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
+    company: "General Motors",
+    location: "Austin, TX",
+    role: "Senior Software Digital Twin Engineer",
+    period: "Jun 2026 – Present",
+    type: "full-time",
+    current: true,
+    startDate: "June 15, 2026",
+    projects: [
+      {
+        name: "Enterprise Digital Twin Platform",
+        status: "Current",
+        description:
+          "Engineering digital twin systems that model large-scale enterprise and vehicle platforms in real time — bridging physical systems with cloud-native simulation and analytics.",
+        bullets: [
+          "Building digital twin engineering capabilities for enterprise-scale simulation and monitoring",
+          "Architecting cloud-native services and data pipelines for high-volume telemetry",
+          "Designing large-scale distributed systems for real-time state synchronization",
+          "Partnering across hardware, platform, and data teams to deliver unified enterprise platforms",
+        ],
+        achievements: ["Recently joined — impact metrics forthcoming"],
+        tech: [
+          "Digital Twin",
+          "Cloud-Native",
+          "Kubernetes",
+          "Real-Time Systems",
+          "Enterprise Platforms",
+          "Distributed Systems",
+        ],
+      },
+    ],
+  },
+  {
     company: "Dell Technologies",
     location: "Austin, TX",
     role: "Senior Software Engineer",
-    period: "Jul 2021 – Present",
+    period: "Jul 2021 – Jun 5, 2026",
     type: "full-time",
     projects: [
       {
-        name: "Digital Human & AI Agent Management Platform",
-        status: "Current",
+        name: "Digital Human Management Console",
+        status: "Flagship",
         description:
-          "Architecting a full-stack platform that automates creation, deployment, and lifecycle management of AI-powered digital agents — transforming a manual, multi-team setup process into a self-service experience that deploys agents in under one minute.",
+          "Architected a full-stack platform that automates the creation, deployment, and lifecycle management of AI-powered digital agents — replacing a manual, multi-team setup with a self-service experience that deploys agents in under one minute.",
         bullets: [
-          "Designed a guided self-service platform enabling users to configure, deploy, and manage AI agents with validation and opinionated defaults",
-          "Built scalable React dashboards for agent management, conversation history, analytics, and role-based access control",
-          "Implemented backend services as the control plane for agent lifecycle management, authentication, authorization, and rate limiting",
-          "Built asynchronous knowledge ingestion pipelines — parsing, semantic chunking, embedding, and retrieval-ready storage",
+          "Built a guided self-service management console in Angular with validation, RBAC, and opinionated defaults",
+          "Implemented enterprise SSO with OAuth/OIDC and Active Directory integration for secure access",
+          "Designed backend control-plane services for agent lifecycle, authentication, authorization, and rate limiting",
+          "Engineered asynchronous knowledge ingestion — parsing, semantic chunking, embedding, and retrieval-ready storage",
           "Implemented RAG pipelines ensuring responses are grounded in permission-filtered contextual data",
-          "Integrated multi-agent orchestration workflows coordinating retrieval, reasoning, validation, and response formatting",
-          "Deployed on Kubernetes with independent horizontal scaling, load balancing, and rolling deployments",
-          "Implemented observability using Prometheus and Grafana for latency, error rates, and system health monitoring",
+          "Built analytics dashboards for conversation history, usage, and system health",
+          "Deployed on Kubernetes with horizontal autoscaling, load balancing, and rolling deployments",
+          "Instrumented observability with Prometheus and Grafana for latency, error rates, and health",
         ],
         achievements: [
-          "Reduced agent provisioning from ~1 week to under 1 minute",
-          "Improved page load performance by 40%",
-          "Achieved 99.9% platform uptime post-deployment",
-          "Supported 10,000+ concurrent interactions/month",
-          "Increased internal adoption by 70% within 3 months",
-          "Reduced complex query response times by 60%",
+          "Agent provisioning: ~1 week → under 1 minute",
+          "40% faster page load performance",
+          "99.9% platform uptime post-deployment",
+          "10,000+ concurrent interactions/month",
+          "+70% internal adoption within 3 months",
+          "60% faster complex query responses",
         ],
         tech: [
+          "Angular",
           "React",
           "TypeScript",
-          "Tailwind CSS",
           "Python FastAPI",
           "PostgreSQL",
           "Kubernetes",
+          "OAuth/OIDC",
+          "RBAC",
           "RAG",
-          "CrewAI",
-          "D3.js",
           "Prometheus",
           "Grafana",
         ],
@@ -91,9 +175,9 @@ export const experience: ExperienceItem[] = [
         name: "Graph Analytics for Repair Data (GARD)",
         status: "Previous",
         description:
-          "Built a graph-based analytics solution for efficient repair data exploration and business insights delivery.",
+          "Built a graph-based analytics platform for efficient repair-data exploration and business insight delivery.",
         bullets: [
-          "Developed graph-based analytics using Neo4j and GraphQL for efficient querying and data analysis",
+          "Developed graph analytics using Neo4j and GraphQL for efficient querying and analysis",
           "Built React and Next.js dashboards delivering actionable insights to business teams",
           "Automated deployments using Docker and Kubernetes for scalability and resilience",
         ],
@@ -119,10 +203,10 @@ export const experience: ExperienceItem[] = [
       {
         name: "GRAND Stack Application",
         description:
-          "Built applications using the GRAND stack for dynamic graph data exploration.",
+          "Built applications using the GRAND stack for dynamic graph-data exploration.",
         bullets: [
           "Designed and developed applications using GraphQL, React, Apollo, and Neo4j",
-          "Optimized GraphQL queries improving performance and user responsiveness",
+          "Optimized GraphQL queries, improving performance and responsiveness",
           "Collaborated within Agile teams using GitLab and JIRA workflows",
         ],
         tech: ["GraphQL", "React", "Apollo", "Neo4j", "Material-UI"],
@@ -141,15 +225,15 @@ export const experience: ExperienceItem[] = [
         description:
           "Modernized Lowes.com by migrating legacy monolithic systems to a modern microservices architecture.",
         bullets: [
-          "Led migration of FerrisWheel & Iron Squirrel projects from WCS/JSP to Spring Boot, Node.js, Docker, and Kubernetes",
-          "Designed and optimized CI/CD pipelines with Kubernetes and GitLab, reducing release cycles from 2 weeks to 3 days",
-          "Enhanced application reliability by integrating Redis caching, improving response times by 30%",
-          "Migrated customer-facing experiences to React + Node.js architecture, boosting engagement and page load speeds by 35%",
+          "Led migration of FerrisWheel & Iron Squirrel from WCS/JSP to Spring Boot, Node.js, Docker, and Kubernetes",
+          "Designed CI/CD pipelines with Kubernetes and GitLab, cutting release cycles from 2 weeks to 3 days",
+          "Integrated Redis caching, improving response times by 30%",
+          "Migrated customer-facing experiences to React + Node.js, boosting page load speeds by 35%",
         ],
         achievements: [
-          "Reduced deployment times by 40%",
-          "Improved response times by 30% with Redis",
-          "Boosted page load speeds by 35%",
+          "40% reduction in deployment times",
+          "30% faster response times with Redis",
+          "35% faster page loads",
         ],
         tech: [
           "React",
@@ -173,16 +257,16 @@ export const experience: ExperienceItem[] = [
       {
         name: "Enterprise Applications",
         description:
-          "Developed enterprise MERN stack applications supporting large concurrent user bases.",
+          "Developed enterprise MERN-stack applications supporting large concurrent user bases.",
         bullets: [
-          "Built QUIZART, a MERN-stack quiz game handling 10K+ concurrent users via microservices",
-          "Delivered Invest-VISA, an HR portal that streamlined processes and cut manual workflows by 50%",
+          "Built QUIZART, a MERN-stack quiz platform handling 10K+ concurrent users via microservices",
+          "Delivered Invest-VISA, an HR portal that cut manual workflows by 50%",
           "Containerized applications with Docker, reducing environment setup time by 60%",
         ],
         achievements: [
-          "Handled 10K+ concurrent users",
-          "Cut manual workflows by 50%",
-          "Reduced env setup time by 60%",
+          "10K+ concurrent users",
+          "50% fewer manual workflows",
+          "60% faster environment setup",
         ],
         tech: [
           "React",
@@ -200,49 +284,54 @@ export const experience: ExperienceItem[] = [
 export interface ProjectShowcase {
   title: string;
   company: string;
-  description: string;
-  longDescription: string;
+  problem: string;
+  solution: string;
+  architecture: string;
   metrics: { label: string; value: string }[];
   tech: string[];
-  gradient: string;
+  accent: string;
 }
 
 export const projects: ProjectShowcase[] = [
   {
-    title: "AI Agent Management Platform",
+    title: "Digital Human Management Console",
     company: "Dell Technologies",
-    description:
-      "Full-stack platform automating the creation, deployment, and lifecycle management of AI-powered digital agents.",
-    longDescription:
-      "Transformed a previously manual, multi-team setup process into a self-service experience. Users configure, deploy, and manage AI agents with validation and intelligent defaults. Features include RAG pipelines, multi-agent orchestration, knowledge ingestion, and permission-filtered retrieval — all deployed on Kubernetes with full observability.",
+    problem:
+      "Provisioning AI digital agents was a manual, multi-team process that took roughly a week and didn't scale with demand.",
+    solution:
+      "A self-service Angular console with guided configuration, RBAC, and enterprise SSO that lets teams deploy production-ready agents in under a minute.",
+    architecture:
+      "Angular front end → FastAPI control plane → RAG + multi-agent orchestration → PostgreSQL & vector storage, all running on Kubernetes with Prometheus/Grafana observability.",
     metrics: [
-      { label: "Provisioning Time", value: "1 week → 1 min" },
+      { label: "Provisioning Time", value: "1 wk → 1 min" },
       { label: "Platform Uptime", value: "99.9%" },
       { label: "Monthly Interactions", value: "10K+" },
       { label: "Adoption Growth", value: "+70%" },
     ],
     tech: [
-      "React",
+      "Angular",
       "TypeScript",
       "Python FastAPI",
       "PostgreSQL",
       "Kubernetes",
+      "OAuth/OIDC",
       "RAG",
-      "Multi-Agent AI",
       "Prometheus",
     ],
-    gradient: "from-indigo-500 via-violet-500 to-purple-500",
+    accent: "blue",
   },
   {
-    title: "Graph Analytics for Repair Data",
+    title: "Enterprise Analytics Platform (GARD)",
     company: "Dell Technologies",
-    description:
-      "Graph-based analytics solution using Neo4j for efficient repair data exploration and insights delivery.",
-    longDescription:
-      "Built a comprehensive graph analytics platform that leverages Neo4j's graph database capabilities combined with GraphQL for flexible querying. Frontend dashboards built with React and Next.js deliver actionable insights to business teams, with automated deployments via Docker and Kubernetes ensuring scalability.",
+    problem:
+      "Repair and service data was siloed and slow to query, making it hard for business teams to surface actionable insight.",
+    solution:
+      "A graph-based analytics platform on Neo4j with GraphQL APIs and React/Next.js dashboards that delivers fast, relationship-aware insights.",
+    architecture:
+      "Neo4j graph database → GraphQL API layer → React/Next.js dashboards, containerized with Docker and orchestrated on Kubernetes for resilience.",
     metrics: [
-      { label: "Query Efficiency", value: "Graph-optimized" },
-      { label: "Deployment", value: "Fully Automated" },
+      { label: "Query Model", value: "Graph-optimized" },
+      { label: "Deployment", value: "Fully automated" },
     ],
     tech: [
       "React",
@@ -253,19 +342,21 @@ export const projects: ProjectShowcase[] = [
       "Kubernetes",
       "TypeScript",
     ],
-    gradient: "from-cyan-500 via-blue-500 to-indigo-500",
+    accent: "cyan",
   },
   {
     title: "Lowe's E-Commerce Modernization",
     company: "Lowe's",
-    description:
-      "Led the migration of Lowes.com from legacy monolithic systems to a modern microservices architecture.",
-    longDescription:
-      "Spearheaded the modernization of one of the largest home improvement e-commerce platforms. Migrated critical projects from WCS/JSP to Spring Boot and Node.js microservices, containerized with Docker and orchestrated on Kubernetes. Implemented Redis caching and optimized CI/CD pipelines for rapid, reliable releases.",
+    problem:
+      "Lowes.com ran on a legacy monolith (WCS/JSP) with two-week release cycles that throttled delivery velocity.",
+    solution:
+      "Led migration to a microservices architecture on Spring Boot and Node.js with Redis caching and a modern React front end.",
+    architecture:
+      "Spring Boot & Node.js microservices → Redis caching → React front end, deployed via Docker/Kubernetes with GitLab CI/CD pipelines.",
     metrics: [
-      { label: "Deploy Time Reduction", value: "40%" },
-      { label: "Response Time Boost", value: "30%" },
-      { label: "Page Speed Boost", value: "35%" },
+      { label: "Deploy Time", value: "−40%" },
+      { label: "Response Time", value: "−30%" },
+      { label: "Page Speed", value: "+35%" },
       { label: "Release Cycle", value: "2 wks → 3 days" },
     ],
     tech: [
@@ -277,7 +368,7 @@ export const projects: ProjectShowcase[] = [
       "Redis",
       "CI/CD",
     ],
-    gradient: "from-emerald-500 via-teal-500 to-cyan-500",
+    accent: "indigo",
   },
 ];
 
@@ -292,16 +383,14 @@ export const skills: SkillGroup[] = [
     category: "Frontend",
     icon: "monitor",
     skills: [
+      "Angular",
       "React.js",
       "Next.js",
-      "Angular",
       "TypeScript",
       "JavaScript",
       "Tailwind CSS",
       "Material UI",
       "D3.js",
-      "HTML5",
-      "CSS3",
     ],
   },
   {
@@ -309,38 +398,13 @@ export const skills: SkillGroup[] = [
     icon: "server",
     skills: [
       "Node.js",
-      "Python FastAPI",
+      "Python",
+      "Flask",
+      "FastAPI",
       "Express.js",
       "Spring Boot",
-      "REST APIs",
+      "REST",
       "GraphQL",
-      "Streaming APIs",
-    ],
-  },
-  {
-    category: "AI & Intelligent Systems",
-    icon: "brain",
-    skills: [
-      "RAG Pipelines",
-      "Multi-Agent Orchestration",
-      "LLM Integration",
-      "Prompt Engineering",
-      "Vector Search",
-      "Semantic Chunking",
-      "CrewAI",
-      "Conversational AI",
-    ],
-  },
-  {
-    category: "Cloud & Infrastructure",
-    icon: "cloud",
-    skills: [
-      "Docker",
-      "Kubernetes",
-      "AWS",
-      "GitLab CI/CD",
-      "Load Balancing",
-      "Autoscaling",
     ],
   },
   {
@@ -352,22 +416,84 @@ export const skills: SkillGroup[] = [
       "Neo4j",
       "Redis",
       "SQL",
-      "Vector Databases",
+      "Vector DBs",
     ],
   },
   {
-    category: "Observability & Tools",
+    category: "Cloud & DevOps",
+    icon: "cloud",
+    skills: [
+      "Kubernetes",
+      "Docker",
+      "AWS",
+      "CI/CD",
+      "GitLab",
+      "Load Balancing",
+      "Autoscaling",
+    ],
+  },
+  {
+    category: "Enterprise Systems",
+    icon: "shield",
+    skills: [
+      "SSO",
+      "OAuth",
+      "OIDC",
+      "RBAC",
+      "Active Directory",
+      "Istio",
+    ],
+  },
+  {
+    category: "AI & Observability",
     icon: "activity",
     skills: [
+      "RAG Pipelines",
+      "Multi-Agent Orchestration",
+      "LLM Integration",
       "Prometheus",
       "Grafana",
       "ELK Stack",
-      "Loki",
-      "Swagger",
-      "RabbitMQ",
-      "Istio",
-      "JIRA",
     ],
+  },
+];
+
+export interface LeadershipItem {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export const leadership: LeadershipItem[] = [
+  {
+    icon: "compass",
+    title: "Technical Leadership",
+    description:
+      "Set technical direction for platform initiatives — owning architecture from proof-of-concept through production rollout.",
+  },
+  {
+    icon: "git-merge",
+    title: "Cross-Functional Collaboration",
+    description:
+      "Aligned product, design, data, and infrastructure teams around shared outcomes and clear delivery milestones.",
+  },
+  {
+    icon: "graduation-cap",
+    title: "Mentoring",
+    description:
+      "Coached engineers on system design, code quality, and cloud-native best practices, raising team delivery velocity.",
+  },
+  {
+    icon: "network",
+    title: "Architecture Decisions",
+    description:
+      "Drove high-leverage decisions on service boundaries, data modeling, and scalability under real production load.",
+  },
+  {
+    icon: "lightbulb",
+    title: "Product Influence",
+    description:
+      "Translated ambiguous business goals into opinionated, self-service platforms that measurably grew adoption.",
   },
 ];
 
@@ -388,29 +514,54 @@ export const education = [
   },
 ];
 
-export const certifications = [
+export interface Certification {
+  name: string;
+  issuer: string;
+  year: string;
+  status?: "completed" | "in-progress";
+}
+
+export const certifications: Certification[] = [
   {
     name: "AWS Certified Developer – Associate",
     issuer: "Amazon Web Services",
     year: "2023",
+    status: "completed",
   },
   {
-    name: "MERN Stack Certification",
-    issuer: "Wipro Technologies",
-    year: "2016",
+    name: "Certified Kubernetes Administrator (CKA)",
+    issuer: "The Linux Foundation",
+    year: "2026",
+    status: "in-progress",
+  },
+  {
+    name: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    year: "2022",
+    status: "completed",
   },
   {
     name: "React – The Complete Guide (Next.js & Redux)",
     issuer: "Udemy",
     year: "2025",
+    status: "completed",
   },
 ];
 
+export const resumeHighlights = [
+  "9+ years across enterprise platforms, cloud-native systems, and digital twin engineering.",
+  "Cut AI agent provisioning from ~1 week to under 1 minute on a self-service Angular console.",
+  "Delivered platforms holding 99.9% uptime and serving 10,000+ monthly interactions.",
+  "Deep expertise in Angular, React, Python, Kubernetes, and enterprise security (SSO/OAuth/RBAC).",
+  "M.S. in Computer Science, UT Austin · AWS Certified Developer.",
+];
+
 export const navLinks = [
-  { label: "About", href: "#about" },
+  { label: "Summary", href: "#summary" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
+  { label: "Leadership", href: "#leadership" },
+  { label: "Resume", href: "#resume" },
   { label: "Contact", href: "#contact" },
 ];

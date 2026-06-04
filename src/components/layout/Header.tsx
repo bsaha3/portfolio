@@ -66,9 +66,14 @@ export function Header() {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="text-xl font-bold tracking-tight hover:opacity-80 transition-opacity"
+            className="group flex items-center gap-2.5 hover:opacity-90 transition-opacity"
           >
-            B<span className="gradient-text">S</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent/30 bg-accent-soft font-bold tracking-tight text-accent">
+              BS
+            </span>
+            <span className="hidden sm:block text-sm font-semibold tracking-tight">
+              Biswajit Saha
+            </span>
           </a>
 
           <div className="hidden md:flex items-center gap-1">

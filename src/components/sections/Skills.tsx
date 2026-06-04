@@ -4,57 +4,54 @@ import { motion } from "framer-motion";
 import {
   Monitor,
   Server,
-  Brain,
-  Cloud,
   Database,
+  Cloud,
+  Shield,
   Activity,
+  type LucideIcon,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { skills } from "@/lib/data";
+import { skills, type SkillGroup as SkillGroupType } from "@/lib/data";
 
-const iconMap: Record<string, React.ReactNode> = {
-  monitor: <Monitor size={20} />,
-  server: <Server size={20} />,
-  brain: <Brain size={20} />,
-  cloud: <Cloud size={20} />,
-  database: <Database size={20} />,
-  activity: <Activity size={20} />,
+const iconMap: Record<string, LucideIcon> = {
+  monitor: Monitor,
+  server: Server,
+  database: Database,
+  cloud: Cloud,
+  shield: Shield,
+  activity: Activity,
 };
 
 function SkillGroup({
   group,
   index,
 }: {
-  group: (typeof skills)[0];
+  group: SkillGroupType;
   index: number;
 }) {
+  const Icon = iconMap[group.icon] ?? Monitor;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      className="rounded-2xl border border-border bg-card p-6 hover:border-accent/20 transition-all duration-300"
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+      className="rounded-2xl border border-border bg-card p-6 hover:border-accent/30 transition-all duration-300"
     >
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
-          {iconMap[group.icon]}
+      <div className="flex items-center gap-3 mb-5">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+          <Icon size={20} />
         </div>
-        <h3 className="font-semibold">{group.category}</h3>
+        <h3 className="font-semibold tracking-tight">{group.category}</h3>
       </div>
       <div className="flex flex-wrap gap-2">
-        {group.skills.map((skill, sIdx) => (
-          <motion.span
+        {group.skills.map((skill) => (
+          <span
             key={skill}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 + sIdx * 0.03 }}
-            className="px-3 py-1.5 rounded-lg text-sm font-mono bg-background border border-border text-muted
-              hover:border-accent/30 hover:text-accent transition-all duration-200 cursor-default"
+            className="px-3 py-1.5 rounded-lg text-sm font-mono bg-background border border-border text-muted hover:border-accent/30 hover:text-accent transition-colors cursor-default"
           >
             {skill}
-          </motion.span>
+          </span>
         ))}
       </div>
     </motion.div>
@@ -63,13 +60,14 @@ function SkillGroup({
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24 md:py-32">
+    <section id="skills" className="py-24 md:py-32 scroll-mt-20">
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
-          title="Technical Skills"
-          subtitle="Technologies and tools I work with across the full stack"
+          eyebrow="Technical Stack"
+          title="Skills Architecture"
+          subtitle="A full-stack toolkit organized by layer — from interface to infrastructure, security, and observability."
         />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {skills.map((group, index) => (
             <SkillGroup key={group.category} group={group} index={index} />
           ))}
