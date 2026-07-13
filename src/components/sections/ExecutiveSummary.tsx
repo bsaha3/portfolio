@@ -1,10 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import {
-  MapPin,
-  Mail,
   Layers,
   Cloud,
   Boxes,
@@ -15,7 +12,6 @@ import {
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
-import { LinkedInIcon } from "@/components/ui/BrandIcons";
 import { personalInfo, metrics, executivePillars } from "@/lib/data";
 
 const iconMap: Record<string, LucideIcon> = {
@@ -45,43 +41,8 @@ export function ExecutiveSummary() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-2"
           >
-            <div className="relative mx-auto w-60 sm:w-72 lg:w-full max-w-sm">
-              <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-accent/40 to-transparent" />
-              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border">
-                <Image
-                  src={personalInfo.profileImage}
-                  alt={`${personalInfo.name}, ${personalInfo.title}`}
-                  fill
-                  sizes="(max-width: 1024px) 18rem, 22rem"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-col gap-3 text-sm">
-              <div className="flex items-center gap-2 text-muted">
-                <MapPin size={16} className="text-accent" />
-                {personalInfo.location}
-              </div>
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="flex items-center gap-2 text-muted hover:text-accent transition-colors"
-              >
-                <Mail size={16} className="text-accent" />
-                {personalInfo.email}
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-muted hover:text-accent transition-colors"
-              >
-                <span className="text-accent">
-                  <LinkedInIcon size={16} />
-                </span>
-                linkedin.com/in/biswajit-saha-ut
-              </a>
+            <div className="rounded-2xl border border-border bg-card p-6 text-sm text-muted">
+              Open to select leadership, architecture, and platform engineering conversations.
             </div>
           </motion.div>
 

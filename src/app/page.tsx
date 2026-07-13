@@ -19,9 +19,6 @@ const Leadership = dynamic(() =>
 const Education = dynamic(() =>
   import("@/components/sections/Education").then((m) => m.Education)
 );
-const Resume = dynamic(() =>
-  import("@/components/sections/Resume").then((m) => m.Resume)
-);
 const Contact = dynamic(() =>
   import("@/components/sections/Contact").then((m) => m.Contact)
 );
@@ -38,7 +35,6 @@ export default function Home() {
         <Skills />
         <Leadership />
         <Education />
-        <Resume />
         <Contact />
       </main>
       <Footer />

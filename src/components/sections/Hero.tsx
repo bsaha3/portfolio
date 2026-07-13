@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, Download, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { TypeWriter } from "@/components/ui/TypeWriter";
 import { BackgroundGrid } from "@/components/ui/BackgroundGrid";
 import { LinkedInIcon } from "@/components/ui/BrandIcons";
@@ -62,16 +62,6 @@ export function Hero() {
                 size={16}
                 className="group-hover:translate-x-0.5 transition-transform"
               />
-            </a>
-            <a
-              href={personalInfo.resumeUrl}
-              download
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl
-                border border-border bg-card/60 glass font-medium
-                hover:bg-card-hover transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <Download size={16} />
-              Download Resume
             </a>
             <a
               href={personalInfo.linkedin}

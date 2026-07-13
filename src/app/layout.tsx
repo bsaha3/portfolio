@@ -80,14 +80,7 @@ const jsonLd = {
     name: personalInfo.currentCompany,
   },
   url: personalInfo.siteUrl,
-  email: `mailto:${personalInfo.email}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Austin",
-    addressRegion: "TX",
-    addressCountry: "US",
-  },
-  sameAs: [personalInfo.linkedin, personalInfo.github],
+  sameAs: [personalInfo.linkedin],
   alumniOf: [
     "The University of Texas at Austin",
     "Biju Patnaik University of Technology",

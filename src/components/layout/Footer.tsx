@@ -1,5 +1,4 @@
-import { Mail } from "lucide-react";
-import { LinkedInIcon, GitHubIcon } from "@/components/ui/BrandIcons";
+import { LinkedInIcon } from "@/components/ui/BrandIcons";
 import { personalInfo } from "@/lib/data";
 
 export function Footer() {
@@ -22,22 +21,6 @@ export function Footer() {
             className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted hover:text-accent hover:border-accent/30 transition-colors"
           >
             <LinkedInIcon size={18} />
-          </a>
-          <a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted hover:text-accent hover:border-accent/30 transition-colors"
-          >
-            <GitHubIcon size={18} />
-          </a>
-          <a
-            href={`mailto:${personalInfo.email}`}
-            aria-label="Email"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted hover:text-accent hover:border-accent/30 transition-colors"
-          >
-            <Mail size={18} />
           </a>
         </div>
       </div>

@@ -6,12 +6,11 @@ export const personalInfo = {
   currentCompany: "General Motors",
   yearsExperience: "9+",
   location: "Austin, TX",
-  email: "saha.biswajit.1992@gmail.com",
-  phone: "512-287-0579",
+  email: "",
+  phone: "",
   linkedin: "https://linkedin.com/in/biswajit-saha-ut/",
-  github: "https://github.com/biswajit-saha-ut",
-  resumeUrl: "/resume.pdf",
-  profileImage: "/profile.png",
+  resumeUrl: "",
+  profileImage: "",
   siteUrl: "https://biswajitsaha.dev",
   typewriterPhrases: [
     "Digital Twin Engineer",
@@ -562,6 +561,5 @@ export const navLinks = [
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Leadership", href: "#leadership" },
-  { label: "Resume", href: "#resume" },
   { label: "Contact", href: "#contact" },
 ];
